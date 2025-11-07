@@ -1,0 +1,65 @@
+En el último vídeo, utilizamos la clase RegEx de forma que MongoDB use expresiones regulares para 
+aplicar una búsqueda más dinámica de títulos de libros. Hay varios otros operadores de búsqueda y 
+algunos de los más utilizados son los que sirven para comparar valores.
+
+Hasta la fecha la mayoría de las búsquedas que hemos realizado en la base de datos realizan una 
+comparación exacta entre dos valores (el registrado en la base de datos y el proporcionado). Por ejemplo, 
+hicimos una búsqueda que compara el parámetro de editorial recibido en la URL con el campo de editorial de 
+libros registrados. Para hacer esto, MongoDB define una sintaxis de objeto específica para la forma en que 
+queremos buscar una colección.
+
+Para buscar libros cuya editorial sea “Casa de Code”, debemos utilizar la siguiente sintaxis para el 
+objeto de búsqueda en la colección de libros:
+
+{ editoral: "Casa de Código" }
+
+
+O, para buscar libros que tengan exactamente 500 páginas, se usaría la misma sintaxis, como en 
+el código siguiente:
+
+{ paginas: 500 }
+
+
+Pero ¿qué pasa si queremos buscar todos los libros que tengan 500 páginas o más? En este caso una 
+comparación exacta entre dos valores no cumple con nuestro objetivo. Es entonces cuando debemos recurrir a 
+los operadores de búsqueda de MongoDB. Más concretamente debemos utilizar el operador $gte, que proviene 
+de la expresión inglesa “Greater Than or Equal”, que significa “mayor o igual a”. El objeto de búsqueda 
+ahora se vería así:
+
+{
+  paginas: { $gte: 500 }
+}
+
+
+Este operador también es un operador de comparación y comprobará si el valor registrado en el campo 
+número de páginas es mayor o igual a 500.
+
+Pero, ¿qué pasa si queremos que los libros devueltos sólo tengan hasta 1000 páginas? Para ello debemos 
+utilizar el operador $lte, que proviene de la expresión inglesa “Less Than or Equal”, que significa 
+“menor o igual a”. El objeto de búsqueda ahora se vería así:
+
+{
+  paginas: { $lte: 1000 }
+}
+
+
+Al igual que $gte, el operador $lte también es un operador de comparación y verificará si el valor 
+registrado en el campo paginas es menor o igual a 1000.
+
+Finalmente, ¿qué pasa si queremos devolver libros que tengan un número de páginas entre 500 y 1000? En este 
+caso se deben aplicar los operadores $gte y $lte al mismo tiempo en el campo paginas. Para lograr esto, 
+MongoDB permite la siguiente sintaxis para el objeto de búsqueda:
+
+{
+  paginas: {
+    $gte: 500,
+    $lte: 1000
+  }
+}
+
+Por lo tanto, al proporcionar dos operadores al objeto paginas, este campo debe satisfacer ambas comparaciones al mismo tiempo.
+
+Con esto, aprendió más sobre la sintaxis de los objetos de búsqueda y los operadores de búsqueda de MongoDB. 
+Para ver la lista completa de operadores de búsqueda, visite la página Operadores de Query and Projection 
+Operatiors. Si desea explorar más a fondo, también puede acceder a la lista de operadores de modificación de 
+MongoDB en la página Update Operators de la documentación.

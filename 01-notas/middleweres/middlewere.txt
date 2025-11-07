@@ -1,0 +1,4 @@
+¿Y qué es un middleware?: Un middlewere es esa funcion especial que envuelve nuestra api y que 
+se ejcuta antes del proceso principal. Es decir, creamos un registro, antes de crear el registro, 
+se ejecutan los middlewares. Buscamos un registro, antes de buscarlo, se ejecutan todos los 
+middlewares. Es una función que prepara nuestra API.

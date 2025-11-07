@@ -1,0 +1,39 @@
+En el video anterior, hicimos un manejo de errores más detallado en uno de los métodos del
+controlador de autor.
+
+Sin embargo, puede surgir la siguiente pregunta: ¿no podría ser el Front-end responsable de 
+manejar estos errores y mostrar mensajes más adecuados al usuario final?
+
+Para responder a esta pregunta, comenzaré con el punto principal de esta discusión: debemos 
+evitar enviar detalles técnicos internos de nuestra aplicación al cliente, especialmente 
+información de la base de datos que puede ser sensible.
+
+Aunque el front-end puede manejar nuestra solicitud y mostrar un mensaje de error más 
+apropiado al usuario final, todavía estamos exponiendo información de API en las respuestas. No 
+hay garantía de que el front-end realmente maneje todos los mensajes. E, incluso si lo hiciera, 
+aún sería posible que una persona malintencionada realizara solicitudes directamente a nuestra API e 
+intentara obtener y explotar información confidencial de los mensajes de error.
+
+Consideremos el siguiente error como ejemplo:
+Cast to ObjectId failed for value \"6485e5aaad1084605f44a4f5H\" (type string) at path \"_id\" for model \"Autor\"
+
+Este error es interno de mongoose y contiene información como el nombre del modelo y el nombre 
+del campo. ¡Incluso el formato del error puede revelar que la base de datos utilizada es MongoDB! 
+Esta información puede resultar útil para que un atacante comprenda la estructura de la base de 
+datos o explote sus vulnerabilidades.
+
+Estos mensajes de error de la base de datos son solo para las personas que desarrollan la API, para 
+que sepamos qué sucedió y podamos manejar mejor estos errores durante el tiempo de desarrollo.
+
+Mensajes de error semánticos
+
+Una vez superada la motivación de proteger detalles internos del sistema, todavía hay casos en 
+los que es interesante proporcionar mensajes de error más adecuados al cliente.
+
+Por ejemplo, si hubo un error de solicitud por parte del cliente, no deberíamos devolver un error 
+genérico del servidor con el código de estado 500. Si el usuario pasa una identificación no válida, 
+entonces el error debería informar adecuadamente que se proporcionó información no válida y el estado. El código debe ser 400.
+
+En otras palabras, si bien no debemos exponer detalles internos de la API, debemos devolver 
+información semántica que sea útil para el usuario final. De esta manera, protegemos el sistema 
+y seguimos buenas prácticas para crear una API.

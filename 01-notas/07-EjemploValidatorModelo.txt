@@ -1,0 +1,41 @@
+Supongamos que tiene un esquema con el campo dni y una función llamada valida_dni, que devuelve verdadero o 
+falso según el parámetro dado. Seleccione las alternativas que aplican la sintaxis correcta para crear un 
+validador de campo dni personalizado:
+
+const nuevoSchema = new mongoose.Schema(
+  {
+    dni: {
+      type: String,
+      validate: (valor) => valida_dni(valor)
+    }
+  }
+);
+
+La propiedad pasada al campo siempre se llama validar, ya sea una función o un objeto. En este caso, 
+es una función, que recibe como parámetro el valor proporcionado para el campo cpf y devuelve verdadero o 
+falso para validar el campo o no.
+
+
+
+
+
+
+const nuevoSchema = new mongoose.Schema(
+  {
+    dni: {
+      type: String,
+      validate: {
+        validator: (valor) => valida_dni(valor),
+        message: "El DNI indicado no es válido"
+      }
+    }
+  }
+);
+
+La propiedad pasada al campo siempre se llama validar, ya sea una función o un objeto. En este caso, 
+al ser un objeto, debe tener una función llamada validador, que recibe como parámetro el valor 
+proporcionado para el campo cpf y devuelve verdadero o falso para validar o no el campo. Esta sintaxis 
+de objeto también permite pasar la propiedad del mensaje para personalizar el mensaje de error del campo.
+
+Siempre que tenga preguntas, consulte la sección Custom validators de la documentación.
+https://mongoosejs.com/docs/validation.html#custom-validators

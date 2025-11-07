@@ -1,0 +1,27 @@
+* Instalar dotenv: npm install dotenv, en caso de que queramos una version exacta es: npm install dotenv@4.3.2
+
+* En mi caso para instalar otra vez las dependencias lo que hacemos es instalar otra dependencia
+y asi se instalan las demas sin olvidarnos de tener el package.json
+
+* para guardar las variables de ambiente creamos un archivo .env 
+
+* para instalar Eslint fue primero en mi caso: npm install eslint --save-dev
+y despues: npx eslint --init esto para que inicie la configuracion, despues contetamos
+las preguntas.
+Lo que sigue es instalar la extension de Eslint en VSC
+
+* para arreglar por ejemplo todos los archivos de src lo que hacemos es poner este 
+comando: npx eslint ./src --fix
+
+* Ahora para guardar los cambios cuando salvemos tenemos que hacer esto:
+En la barra superior le damos a ver y despues a paleta de comandos y dentro escribimos settings
+y le damos a la opcion de abrir configuracion de usuario (JSON), despues pegamos este comando:
+
+"editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+}
+
+En nuestro caso le dimos "explict" pero en el curos el puso true
+
+* Tambien necesitamos instalar Eslint en VSC
+

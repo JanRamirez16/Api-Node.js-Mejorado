@@ -1,0 +1,54 @@
+Actualmente, el código de error del middleware (gestionErrores.js) tiene este aspecto:
+
+app.use((error, req, res, next) => {
+    if (error instanceof mongoose.Error.CastError) {
+        res.status(400).send({message: `Error: Valor del ID del documento no corresponde - ID:${value}`;})
+    } else { 
+        res.status(500).send({message: 'Error interno del servidor'})
+    }
+});
+
+
+Y, sabiendo que todos los códigos de los métodos del controlador están rodeados por bloques try/catch, 
+incluso un error de código generado por el propio desarrollador será capturado y reenviado a este 
+controlador de errores (incluso el famoso error de intentar acceder a una propiedad null o undefined).
+
+Es decir, los errores arrojados por la aplicación ya no aparecen en el terminal como lo harían normalmente. 
+Esto se debe a que, cuando se arroja un error y no se maneja, se imprime automáticamente en el terminal, 
+además de provocar la caída de nuestro servidor.
+
+Sin embargo, como nos enfrentamos a prácticamente todos los errores de la aplicación (no sólo los generados 
+por una solicitud, sino también los errores de código escritos por el desarrollador), los errores ya no a
+parecerán automáticamente en el terminal.
+
+
+Por lo tanto, puede suceder que escriba algún código incorrecto y Postman devuelva "Error interno del 
+servidor" cuando realice una solicitud, pero no tenga idea de dónde vino el error. Entonces, para 
+ayudarlo a comprender cualquier error que pueda generar la aplicación, simplemente puede imprimirlo en 
+el controlador de errores con console.log() o console.error(). El código del controlador de errores ahora 
+se vería así:
+
+app.use((error, req, res, next) => {
+    console.log(error); //Muestra en la consola el error generado
+    if (error instanceof mongoose.Error.CastError) {
+        res.status(400).send({message: `Error: Valor del ID del documento no corresponde - ID:${value}`;})
+    } else { 
+        res.status(500).send({message: 'Error interno del servidor'})
+    }
+});
+
+¡Espero que esto te ayude a identificar errores más fácilmente!.
+
+
+Tipos de errores
+
+Incluso existe una clasificación que define los errores de aplicación en dos tipos: errores operativos 
+y errores de programación.
+
+Los errores operativos son con los que hemos estado lidiando hasta ahora, como datos incorrectos 
+provenientes del front-end o incluso un problema interno de la Base de Datos.
+
+Los errores de programación, que son los famosos bugs, implican un error en la escritura del propio código, 
+como un error de sintaxis o el error al intentar acceder a una propiedad null o undefined. Los errores de 
+programación incluso se generan como clases de error específicas de JavaScript, sobre las cuales puede leer 
+más en el artículo Manejo de errores en Node.js (En portugues).(link)

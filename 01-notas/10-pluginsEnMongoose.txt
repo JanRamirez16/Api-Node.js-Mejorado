@@ -1,0 +1,69 @@
+Hemos trabajado hasta ahora funcionalidades propias o nativas de mongoose que permiten 
+realizar diversas operaciones en nuestra base de datos MongoDB. Adicionalmente a ello 
+tenemos un concepto bien interesante que te puede ser muy útil a la hora de implementar 
+soluciones de la mano de MongoDB.
+
+
+Qué es un plugin de mongoose?
+
+Un plugin en mongoose es un módulo reutilizable que puedes agregar a tus modelos y Schemas. Estos 
+plugins proporcionan funcionalidades adicionales y personalizadas que mongoose por defecto no tiene 
+disponibles.
+
+Los plugins te permiten extender o mejorar las capacidades de mongoose sin tener que escribir 
+todo el código desde cero.
+
+
+
+Cuales plugins tenemos disponibles oficialmente en mongoose?
+
+A continuación, te presento algunos plugins oficialmente soportados por mongoose para trabajar 
+con MongoDB:
+
+1. mongoose-autopopulate: Este plugin permite la autopoblación de campos de referencia en tus esquemas.
+2. mongoose-lean-virtuals: Proporciona soporte para virtuals en consultas lean (consultas más eficientes).
+3. mongoose-int32: Facilita el uso de enteros de 32 bits en tus esquemas.
+4. @mongoosejs/double: Permite trabajar con números de punto flotante de doble precisión.
+5. mongoose-update-versioning: Ayuda a mantener un histórico de versiones de documentos.
+6. mongoose-lean-getters: Habilita getters en consultas lean. Estos plugins por ser paquetes de 
+código están disponibles en la npm y para instalarlos simplemente haces uso del comando
+npm install <nombre_plugin>
+
+
+
+
+¿Será que es posible construir mi propio plugin?
+
+Claro!, un plugin es simplemente un objeto JavaScript que contiene funciones o propiedades que 
+podemos agregar a los modelos y Schemas, entonces lo que debemos hacer es seguir la sintaxis de 
+construcción para que podamos tener nuestros propios plugins. Te dejo acá un ejemplo de como es 
+la estructura de construcción de un plugin para mongoose.
+
+// Ejemplo de un plugin para agregar un método personalizado al esquema
+import mongoose from 'mongoose';
+
+// Definimos un esquema de usuario por ejemplo
+const usuarioSchema = new mongoose.Schema({
+    nombre: String,
+    email: String
+});
+
+// Definimos el plugin
+function customMethodsPlugin(schema, options) {
+    schema.methods.saludar = function () {
+        console.log(`Hola, soy ${this.nombre} y mi correo es ${this.email}.`);
+    };
+}
+
+// Aplicamos el plugin al esquema
+usuarioSchema.plugin(customMethodsPlugin);
+
+// Creamos el modelo
+const Usuario = mongoose.model('Usuario', usuarioSchema);
+
+// Uso del método personalizado
+const nuevoUsuario = new Usuario({ nombre: 'Gabriela', email: 'gabriela@example.com' });
+nuevoUsuario.saludar(); // Imprime: "Hola, soy Gabriela y mi correo es gabriela@example.com."
+
+Puedes entrar en detalle en los plugins oficiales en la documentación de mongoose.
+https://mongoosejs.com/docs/plugins.html

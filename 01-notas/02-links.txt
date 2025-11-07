@@ -1,0 +1,48 @@
+PROMESAS--------------
+https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Using_promises
+
+ENTENDIENDO COMO FUNCIONA ASYNC/AWAIT Y THEN/CATCH------------
+https://youtu.be/BkbsZgq3tV0
+
+CODGOS HTTP PARA AIDRENTES SITUACIONES--------------
+https://http.cat/
+https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Status
+
+ERRORES DE MOONGOSE-----------------------
+https://mongoosejs.com/docs/api/error.html
+
+ESCRIBIENDO MIDDLEWARES EN EXPRESS------------------
+https://expressjs.com/en/guide/writing-middleware.html
+
+USANDO LOS MIDDLEWARES EN EXPRESS---------------
+https://expressjs.com/en/guide/using-middleware.html
+
+MIDDLEWARE DE TIPO ROUTER----------------------
+https://expressjs.com/en/api.html#router
+
+LIDIANDO CON ERRRORES EN NODE.JS---------------
+https://www.alura.com.br/artigos/lidando-com-erros-node-js
+
+VALIDACIONES PARA LOS MODELO---------------
+https://mongoosejs.com/docs/validation.html
+
+CUSTOM VALIDATOR PARA VALIDAR LOS MODELOS--------
+https://mongoosejs.com/docs/validation.html#custom-validators
+
+MANUAL DE MONGO DB----------------
+https://www.mongodb.com/docs/manual/
+
+OPERADOR UPDATE DE MONGO DB-----------
+https://www.mongodb.com/docs/manual/reference/mql/update/#std-label-update-operators-ref
+
+OPERATOR QUERY LANGUAJE-----------------
+https://www.mongodb.com/docs/manual/reference/mql/
+
+6 REGLAS DE MONGODB PARA EL DISEÑO DE ESQUEMAS--------
+https://www.mongodb.com/company/blog/mongodb/6-rules-of-thumb-for-mongodb-schema-design
+
+Plugins de moongose---------------
+https://mongoosejs.com/docs/plugins.html
+
+GITHUB--------------------
+https://github.com/alura-es-cursos/2057-nodejs-busquedas-filtros-paginacion-gestionerrores/tree/Aula5

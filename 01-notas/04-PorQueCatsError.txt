@@ -1,0 +1,25 @@
+En el último video, aprendimos cómo identificar si el error capturado en el método listaAutorPorId 
+era una instancia de mongoose.Error.CastError, que es un tipo de error arrojado por Mongoose cuando 
+no puede convertir un valor (“cast error” significa “ error de conversión””, del inglés). Pero 
+¿por qué se produjo este error específico?
+
+Cuando obtenemos un valor por parámetro de ruta de la URL, siempre se trata como una cadena en el 
+código. En otras palabras, en el siguiente código para el método listaAutorPorId, la constante id
+es una cadena:
+
+const id = req.params.id;
+
+A continuación, intentamos encontrar un autor en la base de datos usando el siguiente código:
+
+const autor = await autores.findById(id);
+
+El método findById recibirá una cadena y Mongoose intentará convertirla a ObjectId, un tipo 
+reservado de esta biblioteca. ObjectId abstrae el tipo MongoDB del mismo nombre. En otras palabras, 
+MongoDB también almacena datos de tipo ObjectId, que son exactamente los ID únicos generados para 
+cada documento almacenado en la base de datos.
+
+Tanto en MongoDB como en Mongoose, un ObjectId debe ser una cadena de 12 o 24 caracteres 
+hexadecimales. Si el método findById recibe una cadena que no cumple con estos requisitos, 
+no podrá convertir la cadena al tipo ObjectId y generará un CastError.
+
+Puede leer más sobre los errores internos de Mongoose en la página de errores de API.

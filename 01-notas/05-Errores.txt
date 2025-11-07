@@ -1,0 +1,27 @@
+* Si el ID proporcionado en la URL no tiene el formato esperado por Mongoose, debemos devolver un 
+error con el código de estado 400.
+
+Respuesta : El código de estado 400 informa que hubo una ""Bad Request. Por lo tanto, si los 
+datos proporcionados no están en el formato esperado por el servidor, debemos generar un error 
+de Solicitud Incorrecta. Puede identificar este error comprobando si es una instancia 
+de mongoose.Error.CastError.
+
+
+* Si la identificación proporcionada en la URL está en el formato esperado por Mongoose, 
+pero el código aún arroja un error, podemos devolver un error con el código de estado 500, 
+informándole que hubo un problema interno del servidor.
+
+Respuesta: Si el ID proporcionado está en el formato esperado y el código arrojó un error, 
+significa que no estamos tratando con el caso del autor no encontrado (porque, en este caso, 
+Mongoose no arroja un error, solo informa que el autor es nulo). En otras palabras, 
+podemos decir que realmente hubo un problema interno en el funcionamiento de la base de datos, 
+lo cual podría ocurrir si MongoDB Atlas está fuera de servicio. Incluso los errores del servidor 
+pueden ser más específicos, pero el código de estado 500 es el más genérico y los abarca a todos.
+
+Identificar y manejar errores específicos de ruta:
+En la ruta de búsqueda de un autor por su ID identificamos casos en los que: los datos fueron 
+proporcionados incorrectamente (código de estado 400); los datos se proporcionaron correctamente, 
+pero no hubo coincidencia en la base de datos (código de estado 404); y el caso de error interno del 
+servidor, que se devuelve cuando el error no se identificó como ninguno de los otros casos 
+(código de estado 500).
+

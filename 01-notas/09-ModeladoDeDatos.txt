@@ -1,0 +1,27 @@
+En el vídeo anterior aplicamos un filtro de búsqueda de libros por nombre de autor. Para definir 
+este filtro, aplicamos un concepto diferente en los criterios de búsqueda, en este caso lo definimos 
+referenciando el campo dentro del esquema de Autores. Quedando el código de esta forma:
+
+criterios['autor.nombre'] = new RegExp(nombreAutor,'i');
+
+La forma en que mongoDB permite hacer estas consultas, es posible gracias al modelo de datos que 
+definimos previamente, el cual contempla que el campo autor es un esquema relacionado 
+de tipo: autorSchema, con ello nuestro campo tiene la siguiente definición:
+
+autor: {
+    type: autorSchema,
+    required: [true,'El autor es obligatorio']
+}
+
+Es posible tener otros tipos de modelado, por ejemplo, una opción es referenciar el campo id del 
+autor, en lugar de hacer uso del esquema completo. Sin embargo, los datos registrados en una base de 
+datos se pueden modelar para optimizar las consultas realizadas. La forma de hacerlo depende de varios 
+factores, como por ejemplo: a qué colecciones se accede más; la proporción entre el número de 
+operaciones de lectura y operaciones de escritura en determinadas colecciones; la cantidad de datos 
+registrados en cada colección; etc.
+
+El sitio web de MongoDB tiene un artículo muy completo sobre las diferentes formas en que los datos 
+de una base de datos se pueden modelar en una relación 1:N (1 a muchos, que es el caso de nuestra API, 
+donde 1 autor está relacionado con muchos libros). Lee el artículo: 6 Rules of Thumb for MongoDB Schema 
+Design de MongoDB para comprender más sobre el tema.
+https://www.mongodb.com/company/blog/mongodb/6-rules-of-thumb-for-mongodb-schema-design
